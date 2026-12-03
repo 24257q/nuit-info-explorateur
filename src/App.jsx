@@ -1,38 +1,73 @@
-import { useState } from 'react'
-import Accueil from './screens/Accueil'
-import Carte from './screens/Carte'
-import Missions from './screens/Missions'
-import Vigilance from './screens/Vigilance'
+import { useEffect, useState } from 'react'
+import {
+  BoutonsPartage,
+  ContenuExterne,
+  MentionsLegales,
+  PiedDePageLegal,
+  PolitiqueConfidentialite,
+  RegistreTraitements,
+  compterPageVue,
+  demarrerMesureAudience,
+} from './conformite'
+import './conformite/conformite.css'
 
-// Les 4 écrans de l'application. Ajouter un écran = ajouter une ligne ici.
-const ECRANS = [
-  { id: 'accueil', icone: '🏠', titre: 'Accueil', composant: Accueil },
-  { id: 'carte', icone: '🗺️', titre: 'Carte', composant: Carte },
-  { id: 'missions', icone: '✅', titre: 'Missions', composant: Missions },
-  { id: 'vigilance', icone: '❤️', titre: 'Vigilance', composant: Vigilance },
-]
+// Démonstration du kit. Dans le site de l'équipe, on branche ces pages
+// sur son propre routeur (react-router, etc.).
+const PAGES = {
+  '': Accueil,
+  'mentions-legales': MentionsLegales,
+  confidentialite: PolitiqueConfidentialite,
+  registre: RegistreTraitements,
+}
+
+function routeActuelle() {
+  return window.location.hash.replace(/^#\/?/, '')
+}
 
 export default function App() {
-  const [ecranActif, setEcranActif] = useState('accueil')
-  const Ecran = ECRANS.find((e) => e.id === ecranActif).composant
+  const [route, setRoute] = useState(routeActuelle)
 
+  useEffect(() => {
+    demarrerMesureAudience()
+    const surChangement = () => {
+      setRoute(routeActuelle())
+      window.scrollTo(0, 0)
+      compterPageVue()
+    }
+    window.addEventListener('hashchange', surChangement)
+    return () => window.removeEventListener('hashchange', surChangement)
+  }, [])
+
+  const Page = PAGES[route] ?? Accueil
   return (
-    <div className="app">
+    <>
+      <header className="entete">
+        <a href="#/">Accueil</a>
+      </header>
       <main className="contenu">
-        <Ecran />
+        <Page />
       </main>
-      <nav className="barre-nav">
-        {ECRANS.map((e) => (
-          <button
-            key={e.id}
-            className={e.id === ecranActif ? 'actif' : ''}
-            onClick={() => setEcranActif(e.id)}
-          >
-            <span className="icone">{e.icone}</span>
-            <span>{e.titre}</span>
-          </button>
-        ))}
-      </nav>
-    </div>
+      <PiedDePageLegal />
+    </>
+  )
+}
+
+function Accueil() {
+  return (
+    <article>
+      <h1>Conforme by design — démonstration</h1>
+      <p>
+        Cette page montre le kit de conformité qui sera intégré au site du sujet national : boutons de partage sans
+        traceur, contenu externe chargé seulement après un clic, mesure d'audience anonyme et pages légales générées
+        depuis une seule configuration.
+      </p>
+      <BoutonsPartage />
+      <h2>Exemple de vidéo externe</h2>
+      <ContenuExterne
+        service="YouTube"
+        titre="Vidéo de démonstration"
+        src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
+      />
+    </article>
   )
 }

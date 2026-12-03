@@ -1,33 +1,4 @@
-/* Base mobile : gros textes et gros boutons, lisibles par un explorateur épuisé. */
-:root {
-  --fond: #1b1410;
-  --carte: #2a201a;
-  --texte: #f5ebe0;
-  --sable: #e9a35a;
-  --ok: #4caf50;
-  --attention: #ffb300;
-  --danger: #e53935;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 18px;
-  color: var(--texte);
-  background: var(--fond);
-}
-
+:root { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 17px; color: #1b1b1b; background: #fff; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-
-.app { min-height: 100dvh; display: flex; flex-direction: column; }
-.contenu { flex: 1; padding: 16px 16px 96px; max-width: 640px; width: 100%; margin: 0 auto; }
-h1 { color: var(--sable); font-size: 1.6rem; margin: 8px 0 16px; }
-
-.barre-nav {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  display: flex; background: var(--carte);
-  border-top: 2px solid var(--sable);
-}
-.barre-nav button {
-  flex: 1; min-height: 72px; border: 0; background: none; color: var(--texte);
-  font-size: 0.85rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-}
-.barre-nav button.actif { color: var(--sable); font-weight: 700; }
-.barre-nav .icone { font-size: 1.6rem; }
+.contenu { max-width: 860px; margin: 0 auto; padding: 16px; }

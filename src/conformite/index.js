@@ -1,0 +1,6 @@
+// Point d'entrée du kit : import { ... } from './conformite'
+export { MentionsLegales, PolitiqueConfidentialite, RegistreTraitements } from './PagesLegales'
+export { default as BoutonsPartage } from './BoutonsPartage'
+export { default as ContenuExterne } from './ContenuExterne'
+export { default as PiedDePageLegal } from './PiedDePageLegal'
+export { demarrerMesureAudience, compterPageVue } from './mesureAudience'
